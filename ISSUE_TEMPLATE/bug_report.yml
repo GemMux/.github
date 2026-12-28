@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a reproducible bug in GemMux or its companion components
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Please remove all API keys, `admin_secret`, and GCP Service Account private keys before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Area
+      options:
+        - Native Fast-Path / Interactions
+        - OpenAI / Anthropic Bridge (cpa-translator)
+        - Stateful Affinity / thoughtSignature
+        - Deposits / Budgets / 429 Scheduler
+        - Audio (Verbatim Whisper / TTS)
+        - Store-and-Forward Files / Vertex GCS
+        - Live WebSocket / WebRTC Watchdog
+        - WASM / Go Plugins
+        - WebUI / Desktop / CLI Injector
+        - Documentation / Packaging
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: GemMux Version & Deployment Method
+      placeholder: "e.g. v0.3.0 via Docker / macOS arm64 binary"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce & Redacted Logs
+      description: Include redacted config snippets, curl commands, and logs.
+      render: shell
+    validations:
+      required: true

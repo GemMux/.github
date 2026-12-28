@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official Documentation
+    url: https://gemmux.ellery.me
+    about: Browse bilingual configuration guides, protocol matrices, and architecture docs.
+  - name: Report a Security Vulnerability
+    url: https://github.com/GemMux/.github/blob/main/SECURITY.md
+    about: Please use private GitHub Security Advisories instead of public issues.
