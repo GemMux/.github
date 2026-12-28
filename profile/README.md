@@ -34,10 +34,10 @@
 
 | Layer | Repository / Packages | License | Responsibility |
 | :--- | :--- | :--- | :--- |
-| **Gateway Core & Console** | [`GemMux/GemMux`](https://github.com/GemMux/GemMux) (`cmd/gemmux`, `pkg/server`, `internal/*`, `web/`, `desktop/`) | `Apache-2.0` | Zero-CGO HTTP/WS gateway, SQLite WAL ledger & affinity, fixed-tier deposits, Files/Audio/Live engines, `wazero` WASM host, embedded React console, Wails desktop & CLI injector. |
+| **Gateway Core & Console** | [`GemMux/GemMux`](https://github.com/GemMux/GemMux) (`cmd/gemmux`, `pkg/server`, `internal/*`, `web/`, `desktop/`) | `Apache-2.0` | Zero-CGO HTTP/WS gateway, SQLite WAL / PostgreSQL ledger & Redis Lua deposit gate, OpenTelemetry & Prometheus `/metrics`, Files/Audio/Live engines, `wazero` WASM host, embedded React console, Wails desktop & CLI injector. |
 | **Protocol Translation Bridge** | [`GemMux/cpa-translator`](https://github.com/GemMux/cpa-translator) | `MIT` | Pruned Google-only translator fork of [`router-for-me/CLIProxyAPI`](https://github.com/router-for-me/CLIProxyAPI) (`OpenAI Chat/Responses <-> Gemini/Interactions`, `Anthropic Messages <-> Gemini`) + external affinity hook. |
-| **Zero-Dep Wire Codecs** | `GemMux/gemmux-sdk` *(Planned — v1.0; currently under `GemMux/sdk/`)* | `MIT` | Pure-stdlib Go codecs (`vertexnorm`, `resumable`, `audio`, `live`) with zero external dependencies. |
-| **WASM Plugin Ecosystem** | `GemMux/gemmux-plugins` *(Planned — v1.0; examples under `GemMux/plugins/examples/`)* | `MIT` | Community & official `.wasm` plugins (`dlp-mask`, `hotwords`, `billing-webhook`) with SHA-256 verified registry manifests. |
+| **Zero-Dep Wire Codecs** | [`GemMux/gemmux-sdk`](https://github.com/GemMux/gemmux-sdk) (`v1.0.0`) | `MIT` | Pure-stdlib Go codecs (`vertexnorm`, `resumable`, `audio`, `live`) with zero external dependencies. |
+| **WASM Plugin Ecosystem** | [`GemMux/gemmux-plugins`](https://github.com/GemMux/gemmux-plugins) (`v1.0.0`) | `MIT` | Community & official `.wasm` plugins (`dlp-mask`, `hotwords`, `billing-webhook`) with SHA-256 verified registry manifests (`index.json`). |
 
 ---
 
@@ -45,12 +45,12 @@
 
 | Repository | License | Description | Links |
 | :--- | :--- | :--- | :--- |
-| **[`GemMux/GemMux`](https://github.com/GemMux/GemMux)** | `Apache-2.0` | Main zero-CGO Go gateway, SQLite WAL governance plane, Files/Audio/Live engines, `wazero` WASM sandbox, embedded React console, and isolated Wails desktop wrapper. | [README](https://github.com/GemMux/GemMux/blob/main/README.md) · [简体中文](https://github.com/GemMux/GemMux/blob/main/README.zh-CN.md) · [AGENTS.md](https://github.com/GemMux/GemMux/blob/main/AGENTS.md) · [Changelog](https://github.com/GemMux/GemMux/blob/main/CHANGELOG.md) |
+| **[`GemMux/GemMux`](https://github.com/GemMux/GemMux)** | `Apache-2.0` | Main zero-CGO Go gateway, SQLite WAL / PostgreSQL + Redis governance plane, OpenTelemetry observability, Files/Audio/Live engines, `wazero` WASM sandbox, embedded React console, and isolated Wails desktop wrapper. | [README](https://github.com/GemMux/GemMux/blob/main/README.md) · [简体中文](https://github.com/GemMux/GemMux/blob/main/README.zh-CN.md) · [AGENTS.md](https://github.com/GemMux/GemMux/blob/main/AGENTS.md) · [Changelog](https://github.com/GemMux/GemMux/blob/main/CHANGELOG.md) |
 | **[`GemMux/cpa-translator`](https://github.com/GemMux/cpa-translator)** | `MIT` | Slim, upstream-trackable Google protocol translator library pruned from `CLIProxyAPI`. | [Repository](https://github.com/GemMux/cpa-translator) |
+| **[`GemMux/gemmux-sdk`](https://github.com/GemMux/gemmux-sdk)** | `MIT` | Standalone zero-dependency Go wire codecs (`vertexnorm`, `resumable`, `audio`, `live`) for Google AI Studio & Vertex AI. | [Repository](https://github.com/GemMux/gemmux-sdk) · [v1.0.0](https://github.com/GemMux/gemmux-sdk/releases/tag/v1.0.0) |
+| **[`GemMux/gemmux-plugins`](https://github.com/GemMux/gemmux-plugins)** | `MIT` | Official & community WASI `.wasm` plugin registry with SHA-256 checksummed `index.json` for 1-click WebUI installation. | [Repository](https://github.com/GemMux/gemmux-plugins) · [index.json](https://github.com/GemMux/gemmux-plugins/blob/main/index.json) |
 | **[`GemMux/gemmux-site`](https://github.com/GemMux/gemmux-site)** | `Apache-2.0` | Bilingual VitePress documentation portal deployed as 0-function Cloudflare Workers Static Assets at **[gemmux.ellery.me](https://gemmux.ellery.me)**. | [English Docs](https://gemmux.ellery.me) · [简体中文文档](https://gemmux.ellery.me/zh/) · [Release RSS](https://gemmux.ellery.me/feed.xml) |
 | **[`GemMux/.github`](https://github.com/GemMux/.github)** | `Apache-2.0` | Organization profile, contribution guide, security policy, code of conduct, and issue/PR templates (SHA-256 Git repository). | [Contributing](https://github.com/GemMux/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/GemMux/.github/blob/main/SECURITY.md) |
-| **[`GemMux/gemmux-sdk`](https://github.com/GemMux/gemmux-sdk)** *(Planned — v1.0)* | `MIT` | Standalone zero-dependency Go codecs (`vertexnorm`, `resumable`, `audio`, `live`) migrating out of `GemMux/sdk/` in `v1.0`. | Planned (`v1.0`) |
-| **[`GemMux/gemmux-plugins`](https://github.com/GemMux/gemmux-plugins)** *(Planned — v1.0)* | `MIT` | Official & community `.wasm` plugin registry with SHA-256 checksummed releases for 1-click WebUI installation. | Planned (`v1.0`) |
 
 ---
 
@@ -74,5 +74,5 @@ Explore full guides at **[gemmux.ellery.me](https://gemmux.ellery.me)** ([Englis
 ## Open-Source Compliance & Attribution
 
 - **`GemMux/GemMux`** and **`GemMux/gemmux-site`** are licensed under the **[Apache License, Version 2.0](https://github.com/GemMux/GemMux/blob/main/LICENSE)** with full third-party notices preserved in [`NOTICE`](https://github.com/GemMux/GemMux/blob/main/NOTICE).
-- **`GemMux/cpa-translator`** and planned standalone protocol/plugin components (`GemMux/gemmux-sdk`, `GemMux/gemmux-plugins`) are licensed under the **MIT License**, preserving upstream copyright notices from [`router-for-me/CLIProxyAPI`](https://github.com/router-for-me/CLIProxyAPI).
+- **`GemMux/cpa-translator`**, **`GemMux/gemmux-sdk`**, and **`GemMux/gemmux-plugins`** are licensed under the **MIT License**, preserving upstream copyright notices from [`router-for-me/CLIProxyAPI`](https://github.com/router-for-me/CLIProxyAPI).
 - GemMux is built strictly for official Google AI Studio and Google Cloud Vertex AI credentials and is not affiliated with or endorsed by Google.
